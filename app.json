@@ -3,7 +3,6 @@
 		"name": "react-native-ts",
 		"slug": "react-native-ts",
 		"privacy": "public",
-		"sdkVersion": "31.0.0",
 		"platforms": [
 			"ios",
 			"android"
