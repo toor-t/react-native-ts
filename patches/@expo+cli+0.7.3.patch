@@ -1,0 +1,56 @@
+diff --git a/node_modules/@expo/cli/build/src/utils/npm.js b/node_modules/@expo/cli/build/src/utils/npm.js
+index 1f2fb71..3434206 100644
+--- a/node_modules/@expo/cli/build/src/utils/npm.js
++++ b/node_modules/@expo/cli/build/src/utils/npm.js
+@@ -14,7 +14,7 @@ var _assert = _interopRequireDefault(require("assert"));
+ var _fs = _interopRequireDefault(require("fs"));
+ var _slugify = _interopRequireDefault(require("slugify"));
+ var _stream = require("stream");
+-var _tar = _interopRequireDefault(require("tar"));
++var _tar = { default: require("tar") };
+ var _util = require("util");
+ var _client = require("../api/rest/client");
+ var _createFileTransform = require("./createFileTransform");
+@@ -105,12 +105,24 @@ async function extractNpmTarballFromUrlAsync(url, props) {
+ async function extractNpmTarballAsync(stream, props) {
+     const { cwd , strip , name , fileList =[]  } = props;
+     await (0, _dir).ensureDirectoryAsync(cwd);
+-    await pipeline(stream, _tar.default.extract({
++    const createTransform = (0, _createFileTransform).createFileTransform(name);
++    await _tar.default.extract({
++        input: stream,
+         cwd,
+-        transform: (0, _createFileTransform).createFileTransform(name),
+-        onentry: (0, _createFileTransform).createEntryResolver(name),
++        transform: (entry) => {
++            const transformer = createTransform(entry);
++            if (!transformer) return undefined;
++            return new TransformStream({
++                start(controller) {
++                    transformer.on("data", (chunk) => controller.enqueue(Buffer.from(chunk)));
++                },
++                transform(chunk) { transformer.write(Buffer.from(chunk)); },
++                flush() { transformer.end(); }
++            });
++        },
++        onEntry: (0, _createFileTransform).createEntryResolver(name),
+         strip: strip != null ? strip : 1
+-    }, fileList));
++    }, fileList);
+ }
+ 
+ //# sourceMappingURL=npm.js.map
+\ No newline at end of file
+diff --git a/node_modules/@expo/cli/build/src/utils/tar.js b/node_modules/@expo/cli/build/src/utils/tar.js
+index 9dcb912..8fe0146 100644
+--- a/node_modules/@expo/cli/build/src/utils/tar.js
++++ b/node_modules/@expo/cli/build/src/utils/tar.js
+@@ -4,7 +4,7 @@ Object.defineProperty(exports, "__esModule", {
+ });
+ exports.extractAsync = extractAsync;
+ var _spawnAsync = _interopRequireDefault(require("@expo/spawn-async"));
+-var _tar = _interopRequireDefault(require("tar"));
++var _tar = { default: require("tar") };
+ var Log = _interopRequireWildcard(require("../log"));
+ function _interopRequireDefault(obj) {
+     return obj && obj.__esModule ? obj : {

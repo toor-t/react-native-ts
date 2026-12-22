@@ -1,0 +1,52 @@
+diff --git a/node_modules/simple-plist/dist/parse.js b/node_modules/simple-plist/dist/parse.js
+index 2bded19..3612da2 100644
+--- a/node_modules/simple-plist/dist/parse.js
++++ b/node_modules/simple-plist/dist/parse.js
+@@ -14,7 +14,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
+     Object.defineProperty(exports, "__esModule", { value: true });
+     exports.parse = void 0;
+     var bplist_parser_1 = __importDefault(require("bplist-parser"));
+-    var plist_1 = __importDefault(require("plist"));
++    var plist_1 = { default: require("plist") };
+     /**
+      * Detects the format of the given string or buffer, then attempts to parse the
+      * payload using the appropriate tooling.
+diff --git a/node_modules/simple-plist/dist/stringify.js b/node_modules/simple-plist/dist/stringify.js
+index ea1d4f8..2b82bcc 100644
+--- a/node_modules/simple-plist/dist/stringify.js
++++ b/node_modules/simple-plist/dist/stringify.js
+@@ -13,7 +13,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
+     "use strict";
+     Object.defineProperty(exports, "__esModule", { value: true });
+     exports.stringify = void 0;
+-    var plist_1 = __importDefault(require("plist"));
++    var plist_1 = { default: require("plist") };
+     function stringify(anObject) {
+         return plist_1.default.build(anObject);
+     }
+diff --git a/node_modules/simple-plist/dist/writeFile.js b/node_modules/simple-plist/dist/writeFile.js
+index 51edc1b..8daf928 100644
+--- a/node_modules/simple-plist/dist/writeFile.js
++++ b/node_modules/simple-plist/dist/writeFile.js
+@@ -14,7 +14,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
+     Object.defineProperty(exports, "__esModule", { value: true });
+     exports.writeFile = void 0;
+     var fs_1 = __importDefault(require("fs"));
+-    var plist_1 = __importDefault(require("plist"));
++    var plist_1 = { default: require("plist") };
+     function writeFile(aFile, anObject, options, callback) {
+         if (typeof options === "function" && callback === undefined) {
+             fs_1.default.writeFile(aFile, plist_1.default.build(anObject), options);
+diff --git a/node_modules/simple-plist/dist/writeFileSync.js b/node_modules/simple-plist/dist/writeFileSync.js
+index 09edeb9..11d85fb 100644
+--- a/node_modules/simple-plist/dist/writeFileSync.js
++++ b/node_modules/simple-plist/dist/writeFileSync.js
+@@ -14,7 +14,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
+     Object.defineProperty(exports, "__esModule", { value: true });
+     exports.writeFileSync = void 0;
+     var fs_1 = __importDefault(require("fs"));
+-    var plist_1 = __importDefault(require("plist"));
++    var plist_1 = { default: require("plist") };
+     function writeFileSync(aFile, anObject, options) {
+         var data = plist_1.default.build(anObject);
+         return fs_1.default.writeFileSync(aFile, data, options);
